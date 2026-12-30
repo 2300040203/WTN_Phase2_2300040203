@@ -1,0 +1,2 @@
+package com.huvvan.vehiclerental.payment.exception;
+public class PaymentExceptions{public static class BadRequest extends RuntimeException{public BadRequest(String m){super(m);}}public static class NotFound extends RuntimeException{public NotFound(String m){super(m);}}public static class Conflict extends RuntimeException{public Conflict(String m){super(m);}}public static class Forbidden extends RuntimeException{public Forbidden(String m){super(m);}}public static class IntegrationFailure extends RuntimeException{public IntegrationFailure(String m){super(m);}}}

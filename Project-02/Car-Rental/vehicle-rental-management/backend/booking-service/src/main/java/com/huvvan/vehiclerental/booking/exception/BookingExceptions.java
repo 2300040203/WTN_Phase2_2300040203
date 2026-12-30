@@ -1,0 +1,2 @@
+package com.huvvan.vehiclerental.booking.exception;
+public final class BookingExceptions { public static class InvalidRequestException extends RuntimeException{public InvalidRequestException(String m){super(m);}} public static class BookingNotFoundException extends RuntimeException{public BookingNotFoundException(){super("Booking not found.");}} public static class ConflictException extends RuntimeException{public ConflictException(String m){super(m);}} public static class ForbiddenException extends RuntimeException{public ForbiddenException(){super("Access forbidden.");}} }

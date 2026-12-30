@@ -1,0 +1,3 @@
+package com.huvvan.vehiclerental.booking.dto;
+import com.huvvan.vehiclerental.booking.entity.BookingStatus;import java.math.BigDecimal;import java.time.*;import java.util.UUID;
+public record BookingResponse(UUID id,String bookingReference,UUID customerId,UUID vehicleId,LocalDate startDate,LocalDate endDate,String pickupLocation,String returnLocation,BigDecimal dailyRate,int rentalDays,BigDecimal baseRentalAmount,BigDecimal securityDeposit,BigDecimal totalAmount,String currencyCode,BookingStatus bookingStatus,String rentalTimeZone,Instant actualPickupAt,Instant actualReturnAt,Instant createdAt,OperationResponse latestOperation){}

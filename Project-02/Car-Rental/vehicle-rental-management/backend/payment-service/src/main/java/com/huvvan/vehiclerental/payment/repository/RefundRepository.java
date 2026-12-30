@@ -1,0 +1,3 @@
+package com.huvvan.vehiclerental.payment.repository;
+import com.huvvan.vehiclerental.payment.entity.Refund;import org.springframework.data.jpa.repository.*;import org.springframework.data.repository.query.Param;import java.util.*;import jakarta.persistence.LockModeType;
+public interface RefundRepository extends JpaRepository<Refund,UUID>{List<Refund> findByPaymentIdOrderByCreatedAtDesc(UUID p);Optional<Refund> findByPaymentIdAndIdempotencyKey(UUID p,String k);@Lock(LockModeType.PESSIMISTIC_WRITE)@Query("select r from Refund r where r.id=:id")Optional<Refund> findByIdForUpdate(@Param("id")UUID id);}

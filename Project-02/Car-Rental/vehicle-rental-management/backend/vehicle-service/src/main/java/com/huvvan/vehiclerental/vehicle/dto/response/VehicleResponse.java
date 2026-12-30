@@ -1,0 +1,3 @@
+package com.huvvan.vehiclerental.vehicle.dto.response;
+import com.huvvan.vehiclerental.vehicle.entity.*;import java.math.BigDecimal;import java.time.Instant;import java.util.UUID;
+public record VehicleResponse(UUID id,String registrationNumber,String vin,String brand,String model,String variant,int manufacturingYear,Category category,FuelType fuelType,Transmission transmission,int seatingCapacity,Integer engineCapacityCc,BigDecimal mileage,String color,String description,BigDecimal basePricePerDay,BigDecimal securityDeposit,BigDecimal currentOdometer,VehicleStatus vehicleStatus,String city,String state,String country,String currencyCode,int minimumRentalDays,Integer maximumRentalDays,Instant createdAt,Instant updatedAt){}

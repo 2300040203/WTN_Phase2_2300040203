@@ -1,0 +1,4 @@
+package com.huvvan.vehiclerental.booking.service;
+import com.huvvan.vehiclerental.booking.dto.*;import com.huvvan.vehiclerental.booking.entity.BookingStatus;import java.util.UUID;
+import org.springframework.data.domain.*;
+public interface BookingService { BookingResponse create(CreateBookingRequest r,UUID customer); BookingResponse get(UUID id,UUID caller,boolean admin); BookingResponse confirm(UUID id,UUID caller); BookingResponse cancel(UUID id,ReasonRequest r,UUID caller); BookingResponse reject(UUID id,ReasonRequest r,UUID caller); OperationResponse pickup(UUID id,ReasonRequest r,UUID caller); OperationResponse returnVehicle(UUID id,ReasonRequest r,UUID caller); Page<FailedOperationResponse> failedOperations(Pageable pageable); OperationResponse retryOperation(String operationId,UUID admin); }

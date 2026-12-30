@@ -1,0 +1,34 @@
+server:
+  port: 0
+spring:
+  datasource:
+    url: jdbc:h2:mem:vehicledb;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+  cloud:
+    discovery:
+      enabled: false
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+security:
+  jwt:
+    signing-key: dGVzdC1zaWduaW5nLWtleS10aGF0LWlzLWxlZ2FzLWFuZC1zZWN1cmU=
+    issuer: vehicle-rental-auth
+internal:
+  booking-service:
+    id: booking-service
+    secret-current: test-internal-secret-current
+    secret-previous: test-internal-secret-old
