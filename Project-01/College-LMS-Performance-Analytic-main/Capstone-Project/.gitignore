@@ -1,0 +1,32 @@
+node_modules
+.next
+dist
+target
+coverage
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+test-results/
+playwright-report/
+recordings/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Java / Maven
+target/
+*.class
+
+# IDE
+.vscode/
+.idea/
+
+# Environment and secrets
+.env.local
+
+!.env*.example

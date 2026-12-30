@@ -1,0 +1,47 @@
+{
+    "generatedAt":  "2026-12-27T18:40:12.7050810+05:30",
+    "passCount":  10,
+    "failCount":  0,
+    "results":  [
+                    {
+                        "check":  "Admin role",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Faculty role",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Student role",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Unauthorized marks",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Student read marks",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Faculty read students",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Faculty forbidden create",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Student update/delete",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Course update/delete",
+                        "status":  "PASS"
+                    },
+                    {
+                        "check":  "Gateway marks create/get/update/delete",
+                        "status":  "PASS"
+                    }
+                ]
+}

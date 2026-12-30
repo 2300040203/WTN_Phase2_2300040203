@@ -1,0 +1,47 @@
+services:
+  wipro-kafka:
+    image: redpandadata/redpanda:v24.3.7
+    container_name: college-lms-wipro-kafka
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --overprovisioned
+      - --node-id=0
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://wipro-kafka:9092,external://127.0.0.1:19092
+    ports:
+      - "127.0.0.1:19092:19092"
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  wipro-mysql:
+    image: mysql:8.4
+    container_name: college-lms-wipro-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${WIPRO_MYSQL_ROOT_PASSWORD:?Set WIPRO_MYSQL_ROOT_PASSWORD in apps/spring-platform/.env}
+      MYSQL_DATABASE: studentdb
+      MYSQL_USER: wipro_app
+      MYSQL_PASSWORD: ${WIPRO_MYSQL_PASSWORD:?Set WIPRO_MYSQL_PASSWORD in apps/spring-platform/.env}
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - wipro_studentdb_data:/var/lib/mysql
+      - ./database/init/01-create-studentdb.sql:/docker-entrypoint-initdb.d/01-create-studentdb.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  wipro_studentdb_data:

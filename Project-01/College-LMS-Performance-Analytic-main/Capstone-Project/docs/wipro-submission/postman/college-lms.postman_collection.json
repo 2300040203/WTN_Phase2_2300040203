@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "College LMS Performance Analytics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "fastify_url", "value": "http://localhost:4000/api/v1"},
+    {"key": "gateway_url", "value": "http://localhost:8080"},
+    {"key": "student_url", "value": "http://localhost:8081"},
+    {"key": "course_url", "value": "http://localhost:8082"},
+    {"key": "marks_url", "value": "http://localhost:8083"},
+    {"key": "token", "value": ""},
+    {"key": "student_id", "value": "00000000-0000-0000-0000-000000000000"},
+    {"key": "course_id", "value": "00000000-0000-0000-0000-000000000000"},
+    {"key": "mark_id", "value": "00000000-0000-0000-0000-000000000000"}
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {"name": "Login", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{fastify_url}}/auth/login", "body": {"mode": "raw", "raw": "{\n  \"email\": \"<local-email>\",\n  \"password\": \"<local-password>\"\n}"}}},
+        {"name": "Current User", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{fastify_url}}/users/me"}},
+        {"name": "Dashboard", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{fastify_url}}/dashboard/summary"}},
+        {"name": "Unauthorized Dashboard", "request": {"method": "GET", "url": "{{fastify_url}}/dashboard/summary"}}
+      ]
+    },
+    {
+      "name": "Student Service",
+      "item": [
+        {"name": "List Students", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{student_url}}/api/v1/students?page=0&size=20&sortBy=lastName&direction=asc"}},
+        {"name": "Get Student", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{student_url}}/api/v1/students/{{student_id}}"}},
+        {"name": "Create Student", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}" }, {"key": "Content-Type", "value": "application/json"}], "url": "{{student_url}}/api/v1/students", "body": {"mode": "raw", "raw": "{\n  \"studentName\": \"Postman Student\",\n  \"email\": \"postman.student@example.test\",\n  \"marks\": 75,\n  \"semester\": 3,\n  \"department\": \"Computer Science\",\n  \"courseIds\": []\n}"}}},
+        {"name": "Update Student", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{token}}" }, {"key": "Content-Type", "value": "application/json"}], "url": "{{student_url}}/api/v1/students/{{student_id}}", "body": {"mode": "raw", "raw": "{\n  \"studentName\": \"Postman Student Updated\",\n  \"email\": \"postman.student@example.test\",\n  \"marks\": 85,\n  \"semester\": 4,\n  \"department\": \"Computer Science\",\n  \"courseIds\": []\n}"}}},
+        {"name": "Delete Student", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{student_url}}/api/v1/students/{{student_id}}"}},
+        {"name": "Validation Error", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}], "url": "{{student_url}}/api/v1/students", "body": {"mode": "raw", "raw": "{}"}}},
+        {"name": "Unauthorized Student List", "request": {"method": "GET", "url": "{{student_url}}/api/v1/students"}}
+      ]
+    },
+    {
+      "name": "Course Service",
+      "item": [
+        {"name": "List Courses", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{course_url}}/api/v1/courses?page=0&size=20"}},
+        {"name": "Get Course", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{course_url}}/api/v1/courses/{{course_id}}"}},
+        {"name": "Create Course", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}" }, {"key": "Content-Type", "value": "application/json"}], "url": "{{course_url}}/api/v1/courses", "body": {"mode": "raw", "raw": "{\n  \"code\": \"POST500\",\n  \"name\": \"Postman Course\",\n  \"description\": \"Postman verification course\",\n  \"credits\": 3,\n  \"department\": \"Computer Science\",\n  \"active\": true\n}"}}},
+        {"name": "Update Course", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{token}}" }, {"key": "Content-Type", "value": "application/json"}], "url": "{{course_url}}/api/v1/courses/{{course_id}}", "body": {"mode": "raw", "raw": "{\n  \"code\": \"POST500\",\n  \"name\": \"Postman Course Updated\",\n  \"description\": \"Updated course\",\n  \"credits\": 4,\n  \"department\": \"Computer Science\",\n  \"active\": true\n}"}}},
+        {"name": "Enroll Student", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{course_url}}/api/v1/courses/{{course_id}}/enrollments/{{student_id}}"}},
+        {"name": "Unenroll Student", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{course_url}}/api/v1/courses/{{course_id}}/enrollments/{{student_id}}"}},
+        {"name": "Delete Course", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{course_url}}/api/v1/courses/{{course_id}}"}},
+        {"name": "Circuit Breaker Health", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{course_url}}/actuator/circuitbreakers"}}
+      ]
+    },
+    {
+      "name": "Marks Service",
+      "item": [
+        {"name": "List Marks", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{marks_url}}/api/v1/marks?page=0&size=20&sortBy=createdAt&direction=desc"}},
+        {"name": "Get Mark", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{marks_url}}/api/v1/marks/{{mark_id}}"}},
+        {"name": "Create Mark", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}" }, {"key": "Content-Type", "value": "application/json"}], "url": "{{marks_url}}/api/v1/marks", "body": {"mode": "raw", "raw": "{\n  \"studentId\": \"{{student_id}}\",\n  \"courseId\": \"{{course_id}}\",\n  \"assessment\": \"Postman Assessment\",\n  \"score\": 88,\n  \"maxScore\": 100\n}"}}},
+        {"name": "Update Mark", "request": {"method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{token}}" }, {"key": "Content-Type", "value": "application/json"}], "url": "{{marks_url}}/api/v1/marks/{{mark_id}}", "body": {"mode": "raw", "raw": "{\n  \"studentId\": \"{{student_id}}\",\n  \"courseId\": \"{{course_id}}\",\n  \"assessment\": \"Postman Assessment Updated\",\n  \"score\": 92,\n  \"maxScore\": 100\n}"}}},
+        {"name": "Delete Mark", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{marks_url}}/api/v1/marks/{{mark_id}}"}},
+        {"name": "Validation Error", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}], "url": "{{marks_url}}/api/v1/marks", "body": {"mode": "raw", "raw": "{}"}}},
+        {"name": "Unauthorized Marks List", "request": {"method": "GET", "url": "{{marks_url}}/api/v1/marks"}},
+        {"name": "Latest Kafka Event", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{marks_url}}/api/v1/events/student-events/latest"}},
+        {"name": "Student Event Notifications", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{marks_url}}/api/v1/notifications/student-events"}}
+      ]
+    },
+    {
+      "name": "API Gateway",
+      "item": [
+        {"name": "Gateway Student List", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{gateway_url}}/api/v1/students"}},
+        {"name": "Gateway Course List", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{gateway_url}}/api/v1/courses"}},
+        {"name": "Gateway Marks List", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{gateway_url}}/api/v1/marks"}},
+        {"name": "Gateway Notifications", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{gateway_url}}/api/v1/notifications/student-events"}},
+        {"name": "Gateway Unauthorized Request", "request": {"method": "GET", "url": "{{gateway_url}}/api/v1/students"}}
+      ]
+    }
+  ]
+}

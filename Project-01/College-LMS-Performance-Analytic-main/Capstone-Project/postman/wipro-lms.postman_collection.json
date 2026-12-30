@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "College LMS Wipro Spring Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {"key": "token", "value": "{{accessToken}}", "type": "string"}
+    ]
+  },
+  "item": [
+    {
+      "name": "Gateway Health",
+      "request": {"method": "GET", "url": "{{gatewayUrl}}/actuator/health"}
+    },
+    {
+      "name": "List Students",
+      "request": {"method": "GET", "url": "{{gatewayUrl}}/api/v1/students"}
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"firstName\":\"QA\",\n  \"lastName\":\"Student\",\n  \"email\":\"qa.postman@example.test\",\n  \"marks\":80,\n  \"semester\":3,\n  \"department\":\"Computer Science\"\n}"},
+        "url": "{{gatewayUrl}}/api/v1/students"
+      }
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"code\":\"PM101\",\n  \"name\":\"Postman Course\",\n  \"credits\":3,\n  \"department\":\"Computer Science\",\n  \"active\":true\n}"},
+        "url": "{{gatewayUrl}}/api/v1/courses"
+      }
+    },
+    {
+      "name": "Create Mark",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"studentId\":\"{{studentId}}\",\n  \"courseId\":\"{{courseId}}\",\n  \"assessment\":\"Midterm\",\n  \"score\":85,\n  \"maxScore\":100\n}"},
+        "url": "{{gatewayUrl}}/api/v1/marks"
+      }
+    }
+  ],
+  "variable": [
+    {"key": "gatewayUrl", "value": "http://localhost:8080"},
+    {"key": "accessToken", "value": ""},
+    {"key": "studentId", "value": ""},
+    {"key": "courseId", "value": ""}
+  ]
+}

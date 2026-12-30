@@ -1,0 +1,13 @@
+flowchart LR
+  Browser[Next.js] --> Gateway[Spring API Gateway :8080]
+  Browser --> LMS[Fastify LMS :4000]
+  LMS --> PostgreSQL[(PostgreSQL 5434)]
+  Gateway --> Eureka[(Eureka :8761)]
+  Gateway --> Student[Student :8081]
+  Gateway --> Course[Course :8082]
+  Gateway --> Marks[Marks :8083]
+  Student --> StudentDB[(MySQL studentdb)]
+  Course --> CourseDB[(MySQL course_db)]
+  Marks --> MarksDB[(MySQL marks_db)]
+  Student --> Kafka[student-events]
+  Kafka --> Marks

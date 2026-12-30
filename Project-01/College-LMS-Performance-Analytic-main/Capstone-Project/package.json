@@ -1,0 +1,22 @@
+{
+  "name": "college-lms",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @lms/web --filter @lms/api dev",
+    "dev:web": "pnpm --filter @lms/web dev",
+    "dev:api": "pnpm --filter @lms/api dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "db:generate": "pnpm --filter @lms/api prisma:generate",
+    "db:migrate": "pnpm --filter @lms/api prisma:migrate",
+    "db:seed": "pnpm --filter @lms/api seed",
+    "test:static": "node --test tests/*.test.mjs",
+    "test:integration": "node --test tests/integration/*.test.mjs",
+    "test:e2e": "pnpm --filter @lms/web test:e2e"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,1 @@
+The executable Prisma schema and seed script are located in apps/api/prisma/.

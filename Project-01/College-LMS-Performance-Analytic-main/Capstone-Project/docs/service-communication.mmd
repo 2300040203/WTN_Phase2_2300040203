@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant UI as Next.js
+  participant GW as API Gateway
+  participant ST as Student Service
+  participant CO as Course Service
+  participant MA as Marks Service
+  UI->>GW: Bearer LMS JWT
+  GW->>ST: /api/v1/students/**
+  ST-->>GW: Student response
+  GW->>CO: /api/v1/courses/**
+  CO->>ST: OpenFeign student lookup
+  GW->>MA: /api/v1/marks/**
+  ST-)MA: Kafka student-events

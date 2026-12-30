@@ -1,0 +1,47 @@
+{
+    "generatedAt":  "2026-12-27T17:37:34.6975174+05:30",
+    "passCount":  10,
+    "failCount":  0,
+    "results":  [
+                    {
+                        "name":  "Admin login",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Unauthorized dashboard",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Spring student create",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Spring student get",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Spring course create",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Gateway marks create",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Gateway marks get",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Gateway student route",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Gateway course route",
+                        "status":  "PASS"
+                    },
+                    {
+                        "name":  "Gateway notification route",
+                        "status":  "PASS"
+                    }
+                ]
+}
